@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b18">
+  <title>Новогодний подарок 🎁</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(20,115,72,.38), transparent 55%),
+        radial-gradient(ellipse at 50% -20%, rgba(184,25,48,.25), transparent 55%),
+        linear-gradient(145deg, #061512, #0b2921 55%, #071713);
+    }
+    .snow {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffffb8 99%, transparent),
+        radial-gradient(1.5px 1.5px at 90px 110px, #ffffffa6 99%, transparent),
+        radial-gradient(2px 2px at 160px 70px, #ffffff9c 99%, transparent),
+        radial-gradient(1px 1px at 220px 160px, #ffffffb0 99%, transparent);
+      background-size: 260px 220px;
+      animation: snow 16s linear infinite;
+      opacity: .65;
+    }
+    @keyframes snow { to { background-position: 0 440px; } }
+
+    .garland {
+      position: fixed; top: 0; left: 0; width: 100%; height: 125px;
+      pointer-events: none; z-index: 2;
+    }
+    .wire {
+      position: absolute; left: -2%; top: -34px; width: 104%; height: 110px;
+      border-bottom: 3px solid #17251d;
+      border-radius: 0 0 50% 50%;
+      transform: rotate(1deg);
+      filter: drop-shadow(0 2px 2px #0008);
+    }
+    .bulbs {
+      position: absolute; inset: 0;
+      display: flex; justify-content: space-around; align-items: flex-start;
+      padding: 45px 2% 0;
+    }
+    .bulb {
+      position: relative; width: 15px; height: 22px; border-radius: 45% 45% 50% 50%;
+      background: var(--c); margin-top: var(--drop);
+      box-shadow: 0 0 8px 3px var(--glow), 0 0 24px 7px var(--glow);
+      animation: twinkle var(--speed) ease-in-out infinite alternate;
+    }
+    .bulb::before {
+      content: ""; position: absolute; width: 8px; height: 5px;
+      background: #39443a; top: -4px; left: 3.5px; border-radius: 2px 2px 0 0;
+    }
+    @keyframes twinkle { from { opacity: .55; filter: brightness(.8); } to { opacity: 1; filter: brightness(1.45); } }
+
+    main { position: relative; z-index: 1; text-align: center; padding: 32px 20px; }
+    .eyebrow {
+      color: #f5d98b; letter-spacing: .24em; text-transform: uppercase;
+      font-size: clamp(11px, 2vw, 14px); margin: 0 0 18px;
+    }
+    h1 {
+      font-family: Georgia, serif; font-weight: 500;
+      font-size: clamp(36px, 7vw, 66px); line-height: 1.08;
+      margin: 0 0 14px; text-shadow: 0 4px 24px #0008;
+    }
+    .subtitle { color: #d7e8dc; font-size: clamp(14px, 2.5vw, 18px); margin: 0 0 42px; }
+    .gift-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 13px;
+      min-width: min(300px, 82vw); padding: 22px 42px;
+      border: 1px solid #ffe6a1; border-radius: 18px;
+      color: #fff9e9; text-decoration: none; font-weight: 900;
+      font-size: clamp(22px, 4vw, 30px); letter-spacing: .12em;
+      background: linear-gradient(135deg, #d52d42, #9f1029 60%, #741126);
+      box-shadow: 0 0 18px #ff526866, 0 0 42px #ffb13b44, inset 0 1px 0 #ffffff66;
+      animation: pulse 1.7s ease-in-out infinite;
+      transition: transform .2s, filter .2s;
+    }
+    .gift-link:hover { transform: translateY(-5px) scale(1.04); filter: brightness(1.16); }
+    .gift-link:focus-visible { outline: 3px solid #ffe6a1; outline-offset: 6px; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 14px #ff526866, 0 0 34px #ffb13b33, inset 0 1px 0 #ffffff66; }
+      50% { transform: scale(1.055); box-shadow: 0 0 26px #ff5268bb, 0 0 62px #ffb13b77, inset 0 1px 0 #ffffff88; }
+    }
+    .hint { margin-top: 25px; color: #b6d0c0; font-size: 13px; letter-spacing: .08em; }
+    .decor { position: fixed; bottom: 4vh; left: 0; right: 0; text-align: center; font-size: 26px; opacity: .85; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="garland" aria-hidden="true">
+    <div class="wire"></div>
+    <div class="bulbs" id="bulbs"></div>
+  </div>
+
+  <main>
+    <p class="eyebrow">✨ Волшебство уже рядом ✨</p>
+    <h1>С Новым годом!</h1>
+    <p class="subtitle">Под ёлочкой для тебя кое-что особенное…</p>
+    <a class="gift-link"
+       href="https://www.ozon.ru/product/mysh-besprovodnaya-igrovaya-dlya-noutbuka-myshka-besprovodnaya-igrovaya-dlya-kompyutera-bluetooth-3518807988/?at=1umu1YpiTorLiqut85WkR6I_MHCfqapJ&from_sku=3518807551&oos_search=false&sh=gqhWfO7ZRQ"
+       target="_blank" rel="noopener noreferrer">
+      🎁 ПОДАРОК
+    </a>
+    <p class="hint">Нажми, чтобы открыть сюрприз</p>
+  </main>
+  <div class="decor" aria-hidden="true">❄️　🎄　❄️</div>
+
+  <script>
+    const colors = [
+      ["#ff465b", "#ff344f"], ["#ffd65a", "#ffcf40"],
+      ["#56e89b", "#37e88b"], ["#62c8ff", "#42baff"],
+      ["#d68cff", "#bd68ff"]
+    ];
+    const bulbs = document.getElementById("bulbs");
+    for (let i = 0; i < 22; i++) {
+      const [color, glow] = colors[i % colors.length];
+      const bulb = document.createElement("span");
+      bulb.className = "bulb";
+      bulb.style.setProperty("--c", color);
+      bulb.style.setProperty("--glow", glow);
+      bulb.style.setProperty("--drop", `${Math.abs(10 - i) * 2.2}px`);
+      bulb.style.setProperty("--speed", `${0.65 + (i % 5) * 0.22}s`);
+      bulb.style.animationDelay = `${(i % 7) * -0.19}s`;
+      bulbs.appendChild(bulb);
+    }
+  </script>
+</body>
+</html>
