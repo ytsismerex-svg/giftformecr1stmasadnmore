@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b18">
+  <title>Новогодний подарок 🎁</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: #071713; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(20,115,72,.38), transparent 55%),
+        radial-gradient(ellipse at 50% -20%, rgba(184,25,48,.25), transparent 55%),
+        linear-gradient(145deg, #061512, #0b2921 55%, #071713);
+    }
+    .snow {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffffb8 99%, transparent),
+        radial-gradient(1.5px 1.5px at 90px 110px, #ffffffa6 99%, transparent),
+        radial-gradient(2px 2px at 160px 70px, #ffffff9c 99%, transparent),
+        radial-gradient(1px 1px at 220px 160px, #ffffffb0 99%, transparent);
+      background-size: 260px 220px;
+      animation: snow 16s linear infinite;
+      opacity: .65;
+    }
+    @keyframes snow { to { background-position: 0 440px; } }
+
+    .garland {
+      position: fixed; top: 0; left: 0; width: 100%; height: 125px;
+      pointer-events: none; z-index: 2;
+    }
+    .wire { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px #0008); }
+    .wire path { fill: none; stroke: #2f4a38; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+    .bulbs { position: absolute; inset: 0; }
+    .bulb {
+      position: absolute; translate: -50% 0; width: 15px; height: 22px; border-radius: 45% 45% 50% 50%;
+      background: var(--c);
+      box-shadow: 0 0 8px 3px var(--glow), 0 0 24px 7px var(--glow);
+      animation: twinkle var(--speed) ease-in-out infinite alternate;
+    }
+    .bulb::before {
+      content: ""; position: absolute; width: 8px; height: 5px;
+      background: #39443a; top: -4px; left: 3.5px; border-radius: 2px 2px 0 0;
+    }
+    @keyframes twinkle { from { opacity: .55; filter: brightness(.8); } to { opacity: 1; filter: brightness(1.45); } }
+
+    main { position: relative; z-index: 1; text-align: center; padding: 140px 20px 90px; }
+    .eyebrow {
+      color: #f5d98b; letter-spacing: .24em; text-transform: uppercase;
+      font-size: clamp(11px, 2vw, 14px); margin: 0 0 18px;
+    }
+    h1 {
+      font-family: Georgia, serif; font-weight: 500;
+      font-size: clamp(36px, 7vw, 66px); line-height: 1.08;
+      margin: 0 0 42px; text-shadow: 0 4px 24px #0008;
+    }
+    .gift-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 13px;
+      min-width: min(300px, 82vw); padding: 22px 42px;
+      border: 1px solid #ffe6a1; border-radius: 18px;
+      color: #fff9e9; text-decoration: none; font-weight: 900;
+      font-size: clamp(22px, 4vw, 30px); letter-spacing: .12em;
+      background: linear-gradient(135deg, #d52d42, #9f1029 60%, #741126);
+      box-shadow: 0 0 18px #ff526866, 0 0 42px #ffb13b44, inset 0 1px 0 #ffffff66;
+      animation: pulse 1.7s ease-in-out infinite;
+      transition: translate .2s, filter .2s;
+    }
+    .gift-link:hover { translate: 0 -5px; filter: brightness(1.16); }
+    .gift-link:focus-visible { outline: 3px solid #ffe6a1; outline-offset: 6px; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 14px #ff526866, 0 0 34px #ffb13b33, inset 0 1px 0 #ffffff66; }
+      50% { transform: scale(1.055); box-shadow: 0 0 26px #ff5268bb, 0 0 62px #ffb13b77, inset 0 1px 0 #ffffff88; }
+    }
+    .decor { position: fixed; bottom: 4vh; left: 0; right: 0; text-align: center; font-size: 26px; opacity: .85; pointer-events: none; }
+    .play {
+      display: block; margin: 28px auto 0; padding: 12px 22px; cursor: pointer;
+      color: #eaf6ff; font: 700 16px system-ui, sans-serif;
+      background: #ffffff14; border: 1px solid #ffffff66; border-radius: 12px;
+    }
+    dialog { padding: 12px; border: 1px solid #ffe6a1; border-radius: 18px; background: #0b2921; color: #fff; }
+    dialog::backdrop { background: #000b; }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 700; }
+    .bar button { padding: 8px 12px; cursor: pointer; color: #fff; background: #9f1029; border: 0; border-radius: 9px; font-weight: 700; }
+    #game {
+      display: block; width: min(80vw, 420px, calc((100vh - 130px) * .75)); aspect-ratio: 3 / 4;
+      border-radius: 10px; touch-action: none; cursor: grab;
+      background: linear-gradient(#10253f, #31587a);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="garland" aria-hidden="true">
+    <svg class="wire" viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 10 Q50 110 100 10"/></svg>
+    <div class="bulbs" id="bulbs"></div>
+  </div>
+
+  <main>
+    <p class="eyebrow">✨ Волшебство уже рядом ✨</p>
+    <h1>С Новым годом!</h1>
+    <a class="gift-link"
+       href="https://www.ozon.ru/product/mysh-besprovodnaya-besshumnaya-igrovaya-dlya-noutbuka-myshka-besprovodnaya-igrovaya-dlya-4477843435/?at=1vuu1QPsAWv5MM5uw_wmt0YGu7TBO5aS&amp;from_sku=3518807551&amp;oos_search=false&amp;sh=gqhWfP_DlQ"
+       target="_blank" rel="noopener noreferrer">
+      🎁 ПОДАРОК
+    </a>
+    <button class="play" type="button" id="play">⛄ Собрать снеговика</button>
+  </main>
+  <div class="decor" aria-hidden="true">❄️　🎄　❄️</div>
+
+  <dialog id="modal" aria-label="Игра: собери снеговика">
+    <div class="bar">
+      <span id="score" aria-live="polite"></span>
+      <span><button type="button" id="restart">Заново</button> <button type="button" id="close">Закрыть</button></span>
+    </div>
+    <canvas id="game" width="360" height="480"></canvas>
+  </dialog>
+
+  <script>
+    const colors = [
+      ["#ff465b", "#ff344f"], ["#ffd65a", "#ffcf40"],
+      ["#56e89b", "#37e88b"], ["#62c8ff", "#42baff"],
+      ["#d68cff", "#bd68ff"]
+    ];
+    const bulbs = document.getElementById("bulbs");
+    function drawGarland() {
+      const count = Math.max(6, Math.min(22, Math.floor(window.innerWidth / 36)));
+      if (bulbs.childElementCount === count) return;
+      bulbs.textContent = "";
+      for (let i = 0; i < count; i++) {
+        const [color, glow] = colors[i % colors.length];
+        const t = (i + 0.5) / count;
+        const bulb = document.createElement("span");
+        bulb.className = "bulb";
+        bulb.style.left = `${t * 100}%`;
+        // та же кривая, что и у провода
+        bulb.style.top = `${10 + 200 * t * (1 - t) + 4}px`;
+        bulb.style.setProperty("--c", color);
+        bulb.style.setProperty("--glow", glow);
+        bulb.style.setProperty("--speed", `${0.65 + (i % 5) * 0.22}s`);
+        bulb.style.animationDelay = `${(i % 7) * -0.19}s`;
+        bulbs.appendChild(bulb);
+      }
+    }
+    drawGarland();
+    window.addEventListener("resize", drawGarland);
+
+    // Мини-игра: перетаскиваем падающий снег в пунктирный круг
+    const LIMIT = 8;                 // максимум комков на экране
+    const parts = [                  // низ, середина, голова
+      { y: 385, r: 62, need: 5 },
+      { y: 285, r: 47, need: 4 },
+      { y: 209, r: 33, need: 3 }
+    ];
+    const total = parts.reduce((n, p) => n + p.need, 0);
+    const $ = id => document.getElementById(id);
+    const modal = $("modal"), game = $("game"), ctx = game.getContext("2d");
+    let flakes, placed, held, frame, last, wait;
+
+    function reset() {
+      flakes = []; placed = 0; held = null; wait = 0;
+      updateScore();
+    }
+    function updateScore() {
+      $("score").textContent = placed === total ? "Снеговик готов! 🎉" : `⛄ ${placed} / ${total}`;
+    }
+    // текущая часть и сколько комков в ней уже есть
+    function progress() {
+      let left = placed;
+      for (const p of parts) {
+        if (left < p.need) return { p, have: left };
+        left -= p.need;
+      }
+      return null;
+    }
+    function circle(x, y, r, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    function line(...pts) {
+      ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); ctx.lineTo(pts[2], pts[3]); ctx.stroke();
+    }
+
+    function update(dt) {
+      wait -= dt;
+      if (placed < total && flakes.length < LIMIT && wait <= 0) {
+        flakes.push({ x: 25 + Math.random() * 310, y: -20, r: 17, v: 50 + Math.random() * 40 });
+        wait = 0.8;
+      }
+      for (const f of flakes) {
+        if (f !== held) f.y = Math.min(455, f.y + f.v * dt);
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, 360, 480);
+      ctx.fillStyle = "#dcebf7"; ctx.fillRect(0, 450, 360, 30);
+      const now = progress();
+      let before = 0;
+      for (const p of parts) {
+        const have = Math.max(0, Math.min(p.need, placed - before));
+        before += p.need;
+        if (have) circle(180, p.y, p.r * (0.4 + 0.6 * have / p.need), "#f5faff");
+      }
+      if (now) {
+        ctx.setLineDash([7, 7]); ctx.strokeStyle = "#ffe6a1"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(180, now.p.y, now.p.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+      } else {
+        circle(168, 200, 4, "#222"); circle(192, 200, 4, "#222");       // глаза
+        ctx.fillStyle = "#ff8a1f";                                       // нос
+        ctx.beginPath(); ctx.moveTo(180, 207); ctx.lineTo(214, 214); ctx.lineTo(180, 218); ctx.fill();
+        ctx.fillStyle = "#1c1c24";                                       // шляпа
+        ctx.fillRect(146, 174, 68, 9); ctx.fillRect(158, 134, 44, 42);
+        ctx.fillStyle = "#d52d42"; ctx.fillRect(149, 236, 62, 13); ctx.fillRect(190, 245, 14, 38);
+        for (const y of [270, 292, 314]) circle(180, y, 5, "#222");     // пуговицы
+        ctx.strokeStyle = "#7a5130"; ctx.lineWidth = 5;                  // руки
+        line(138, 276, 72, 240); line(222, 276, 288, 240);
+      }
+      for (const f of flakes) {
+        circle(f.x, f.y, f.r, "#fff");
+        circle(f.x + 4, f.y + 4, f.r * 0.55, "#e3f0fb");
+      }
+    }
+
+    function loop(time) {
+      update(Math.min(0.05, (time - last) / 1000 || 0));
+      last = time;
+      draw();
+      frame = requestAnimationFrame(loop);
+    }
+    function point(e) {
+      const box = game.getBoundingClientRect();
+      return { x: (e.clientX - box.left) * 360 / box.width, y: (e.clientY - box.top) * 480 / box.height };
+    }
+    game.addEventListener("pointerdown", e => {
+      if (held) return;
+      const { x, y } = point(e);
+      held = [...flakes].reverse().find(f => Math.hypot(f.x - x, f.y - y) < f.r + 14) || null;
+      if (held) game.setPointerCapture(e.pointerId);
+    });
+    game.addEventListener("pointermove", e => {
+      if (!held) return;
+      const { x, y } = point(e);
+      held.x = Math.max(17, Math.min(343, x));
+      held.y = Math.max(17, Math.min(455, y));
+    });
+    function drop() {
+      const now = progress();
+      if (held && now && Math.hypot(held.x - 180, held.y - now.p.y) < now.p.r + 10) {
+        flakes.splice(flakes.indexOf(held), 1);
+        placed++;
+        if (placed === total) flakes = [];
+        updateScore();
+      }
+      held = null;
+    }
+    game.addEventListener("pointerup", drop);
+    game.addEventListener("pointercancel", () => { held = null; });
+
+    $("play").addEventListener("click", () => {
+      reset(); last = undefined;
+      modal.showModal();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(loop);
+    });
+    $("restart").addEventListener("click", reset);
+    $("close").addEventListener("click", () => modal.close());
+    modal.addEventListener("close", () => cancelAnimationFrame(frame));
+  </script>
+</body>
+</html>
